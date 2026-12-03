@@ -24,14 +24,17 @@ public class JanelaGrafica extends JFrame
         this.add(botaoCalcular);
         botaoCalcular.addActionListener(e->
                 {
-                int ax = Integer.parseInt(Ax.getText().trim());
-                int bx = Integer.parseInt(Bx.getText().trim());
-                int cx= Integer.parseInt(Cx.getText().trim());
-                EquacaoSegundoGrau equacao = new EquacaoSegundoGrau(ax, bx, cx);
-                Resultado.setText(equacao.resultado());
+                try{
+                    int ax = Integer.parseInt(Ax.getText().trim());
+                    int bx = Integer.parseInt(Bx.getText().trim());
+                    int cx= Integer.parseInt(Cx.getText().trim());
+                    EquacaoSegundoGrau equacao = new EquacaoSegundoGrau(ax, bx, cx);
+                    Resultado.setText(equacao.resultado());
+                }catch(NumberFormatException erro){            //tratamento de erro para caso o usuario digite algo que não seja um número inteiro, aqui poderiamos usar o tipo Exception, que é o tipo de erro generico
+                    Resultado.setText("Erro: DIGITE APENAS NÚMEROS INTEIROS");
+                }
                 }
         );
-       
         Ax = new JTextField();
         Ax.setSize(100,40);
         Ax.setLocation(150,100);
