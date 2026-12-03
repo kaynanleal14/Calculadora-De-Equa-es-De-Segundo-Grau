@@ -22,11 +22,20 @@ public class JanelaGrafica extends JFrame
         botaoCalcular.setSize(100,40);
         botaoCalcular.setLocation(600, 300);
         this.add(botaoCalcular);
+        botaoCalcular.addActionListener(e->
+                {
+                int ax = Integer.parseInt(Ax.getText().trim());
+                int bx = Integer.parseInt(Bx.getText().trim());
+                int cx= Integer.parseInt(Cx.getText().trim());
+                EquacaoSegundoGrau equacao = new EquacaoSegundoGrau(ax, bx, cx);
+                Resultado.setText(equacao.resultado());
+                }
+        );
        
         Ax = new JTextField();
         Ax.setSize(100,40);
         Ax.setLocation(150,100);
-        Ax.setEditable(false);
+        Ax.setEditable(true);
         this.add(Ax);
        
         textoAx = new JLabel("Valor de A");
@@ -37,7 +46,7 @@ public class JanelaGrafica extends JFrame
         Bx = new JTextField();
         Bx.setSize(100,40);
         Bx.setLocation(150,150);
-        Bx.setEditable(false);
+        Bx.setEditable(true);
         this.add(Bx);
 
         textoBx = new JLabel("Valor de B");
@@ -48,7 +57,7 @@ public class JanelaGrafica extends JFrame
         Cx = new JTextField();
         Cx.setSize(100,40);
         Cx.setLocation(150,200);
-        Cx.setEditable(false);
+        Cx.setEditable(true);
         this.add(Cx);
 
         textoCx = new JLabel("Valor de C");
@@ -57,7 +66,7 @@ public class JanelaGrafica extends JFrame
         this.add(textoCx);
 
         Resultado = new JTextField();
-        Resultado.setSize(100,40);
+        Resultado.setSize(500,40);
         Resultado.setLocation(150,250);
         Resultado.setEditable(false);
         this.add(Resultado);
